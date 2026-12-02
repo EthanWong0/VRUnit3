@@ -2,6 +2,8 @@ let scene;
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
  let snowflake = [];
  let rocket = [];
+ let dudens = [];
+
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene")
   
@@ -17,13 +19,22 @@ window.addEventListener("DOMContentLoaded",function() {
     let rockets = new Rocket(rnd(-20,20),2, rnd(-20,20));
     rocket.push(rockets);
   }
-      
+
+  for(let x = 0; x < 15; x += 1){
+      let dudes = new Dude(rnd(-15,15), 1, rnd(-15,15));
+      dudens.push(dudes);
+  }
+
   loop();
 })
 
 function loop(){
     for(let rockets of rocket){
       rockets.launch();
+    }
+
+    for(let dudes of dudens){
+      dudes.explode();
     }
   window.requestAnimationFrame(loop);
 }
