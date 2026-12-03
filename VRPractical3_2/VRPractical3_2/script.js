@@ -1,4 +1,4 @@
-let scene;
+let scene, dudeTemplate;
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
  let snowflake = [];
  let rocket = [];
@@ -6,7 +6,8 @@ let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene")
-  
+  dudeTemplate = document.querySelector("#dudeTemplate");
+
   for(let i = 0; i < 100; i ++){
    let x = rnd(-20,20);
    let z = rnd(-20,20);
@@ -34,7 +35,7 @@ function loop(){
     }
 
     for(let dudes of dudens){
-      dudes.explode();
+      dudes.sink();
     }
   window.requestAnimationFrame(loop);
 }
