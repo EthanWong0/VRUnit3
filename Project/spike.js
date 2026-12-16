@@ -2,8 +2,8 @@ class Spike{
   constructor(x,y,z){
     this.x = x;
     this.y = y;
-    this.z = y;
-    
+    this.z = z;
+    this.dy = 0.01;
     
     this.obj = document.createElement("a-cone");
     this.obj.setAttribute("color","gray");
@@ -14,5 +14,11 @@ class Spike{
 
     
   }
-
+  move(){
+    this.y += this.dy;
+    if(this.y > 0.5 || this.y < -0.5){
+      this.dy = -this.dy
+    }
+    this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z})
+  }
 }

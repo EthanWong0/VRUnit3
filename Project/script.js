@@ -1,15 +1,5 @@
-/* Note
-   Feel free to use classes from past classwork and practical activities.  You may also create new classes.  
-   If you wish to use objects from Unit 1, you can use cloneNode( ) to duplicate them.  As an added bonus you 
-   can also incorporate classes that have animations integrated into them. 
-*/
-
-/* Challenge 1
-   Add appropriate classes to use as objects in your maze.  Choose characters to represent these objects and 
-   position them in the maze.   In Challenge 3 and 4, you will generate the maze along with any other object 
-   you chose to put in the maze.  Get Creative!
-*/
-
+let sWalls = [];
+let spikes = [];
 let maze = [
   "xxxxxxxxxxxxxxxxxxxxxx",
   "--------xx---------xxx",
@@ -41,23 +31,28 @@ window.addEventListener("DOMContentLoaded",function() {
         new Wall(c,1,r)
       }
       else if(cols[c] == "b"){
-        let sw = new Wall(c,1,r);
-        sw.obj.sinkable = true;
+        let sw = new SWall(c,1,r);
+        sWalls.push(sw);
       }
       else if(cols[c] == "s"){
-        new Spike(c,1,r);
+        let s = new Spike(c,-0.5,r);
+        spikes.push(s);
       }else if(cols[c]=="k"){
-        let key = new Key(c,2,r)
-        key.float();
+        let key = new Key(c,1,r);
       }
       }
     }
 
+    loop();
   })
-    /* Challenge 3
-      Choose a technique to traverse the each character in the string.
-    */ 
-    /* Challenge 4
-       Make an appropriate decision based on the characters you chose to enter 
-       in the maze.  Create an instance of the corresponding object.
-    */
+  
+    function loop(){
+    for(sw of sWalls){
+      sw.sink();
+    }
+    
+    for(s of spikes){
+      s.move();
+    }
+  window.requestAnimationFrame(loop);
+}
