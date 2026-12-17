@@ -3,14 +3,18 @@ class Key{
     this.x = x;
     this.y = y;
     this.z = z;
-    this.dy = 0.1;
-    
-    this.obj = document.createElement("a-entity");
+    this.dy = 0.005;
+    this.r = 0;
+    this.dr = 0.2;
+
+    this.obj = document.createElement("a-box");
+    this.obj.setAttribute("wireframe","true");
     this.obj.setAttribute("scale",{x:0.3,y:0.3,z:0.3});
     this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z})
     
     this.obj.addEventListener("click",()=>{
-      //this.obj.setAttribute("opacity",0);
+      this.obj.setAttribute("opacity",0);
+      this.collected = true;
       this.obj.object3D.position.y = -100;
     })
     let body = document.createElement("a-box");
@@ -44,8 +48,17 @@ class Key{
 
   float(){
     this.y += this.dy;
-    if(this.y < 2 || this.y > 3){
+    this.r += this.dr;
+
+    if((this.y < 0.5 || this.y > 1) && this.collected != true){
       this.dy = -this.dy;
+    }
+
+    this.obj.setAttribute("rotation",{x:0,y:this.r,z:0});
+    this.obj.setAttribute("position",{x:this.x,y:this.y,z:this.z});
+
+    if(this.collected){
+      this.obj.setAttribute("position",{x:-10,y:-10,z:-10});
     }
   }
 }
